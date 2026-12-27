@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>Guild Glory Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">GG</span><div><strong>GUILD GLORY HUB</strong><small>Free Fire community dashboard</small></div></div>
+  <span class="pill">COMMUNITY TOOL</span>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><p class="eyebrow">GUILD COMMAND CENTER</p><h1>Track your guild.<br><em>Grow together.</em></h1>
+    <p class="muted">A community-managed dashboard for Glory records, member activity and reports.</p></div>
+    <div class="hero-stat"><small>GUILD GLORY TOTAL</small><strong id="totalGlory">0</strong><span>Based on entered records</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="Dashboard sections">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="members">Members</button>
+    <button class="tab" data-tab="reports">Reports</button>
+    <button class="tab" data-tab="settings">Guild settings</button>
+  </nav>
+
+  <section id="overview" class="panel">
+    <div class="section-head"><div><p class="eyebrow">AT A GLANCE</p><h2>Guild overview</h2></div><button class="primary" id="addQuick">＋ Add member</button></div>
+    <div class="stats">
+      <article class="stat"><span>Members</span><strong id="memberCount">0</strong><small>Registered in this dashboard</small></article>
+      <article class="stat"><span>Total Glory</span><strong id="gloryStat">0</strong><small>Sum of entered member values</small></article>
+      <article class="stat"><span>Top member</span><strong class="small-value" id="topMember">—</strong><small id="topGlory">No records yet</small></article>
+    </div>
+    <div class="card">
+      <div class="section-head compact"><div><h3>Glory leaderboard</h3><p class="muted">Sorted by the latest values you enter.</p></div><button class="ghost" id="exportCsv">Export CSV ↓</button></div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Player</th><th>UID</th><th>Glory</th><th>Last updated</th></tr></thead><tbody id="leaderboard"></tbody></table></div>
+      <p class="empty" id="emptyBoard">No members yet. Add your first member to begin.</p>
+    </div>
+  </section>
+
+  <section id="members" class="panel hidden">
+    <div class="section-head"><div><p class="eyebrow">ROSTER</p><h2>Member management</h2></div></div>
+    <div class="card form-card">
+      <h3>Add or update a member</h3>
+      <form id="memberForm">
+        <label>Player name<input id="playerName" maxlength="24" required placeholder="e.g. Shadow"></label>
+        <label>Player UID<input id="playerUid" maxlength="24" placeholder="Optional"></label>
+        <label>Glory points<input id="playerGlory" type="number" min="0" step="1" required placeholder="e.g. 1250"></label>
+        <button class="primary" type="submit">Save member</button>
+      </form>
+      <p class="hint">Use values from your in-game guild screen. This dashboard does not connect to or modify Free Fire.</p>
+    </div>
+    <div class="card"><div class="section-head compact"><h3>All members</h3><input id="memberSearch" class="search" placeholder="Search name or UID"></div>
+      <div class="table-wrap"><table><thead><tr><th>Player</th><th>UID</th><th>Glory</th><th>Actions</th></tr></thead><tbody id="memberRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="reports" class="panel hidden">
+    <div class="section-head"><div><p class="eyebrow">ACTIVITY</p><h2>Reports</h2></div><button class="primary" id="makeReport">Generate report</button></div>
+    <div class="card"><h3>Current guild summary</h3><div id="reportContent" class="report-content">Add members to generate a summary.</div></div>
+    <div class="card"><h3>Report history</h3><div id="reportHistory" class="muted">No reports generated yet.</div></div>
+  </section>
+
+  <section id="settings" class="panel hidden">
+    <div class="section-head"><div><p class="eyebrow">IDENTITY</p><h2>Guild settings</h2></div></div>
+    <div class="card form-card">
+      <form id="settingsForm">
+        <label>Guild name<input id="guildName" maxlength="40" placeholder="Your guild name"></label>
+        <label>Region / server<input id="guildRegion" maxlength="40" placeholder="e.g. India"></label>
+        <label>Guild description<textarea id="guildDescription" rows="3" maxlength="180" placeholder="A short description"></textarea></label>
+        <button class="primary" type="submit">Save settings</button>
+      </form>
+    </div>
+    <div class="card warning"><strong>Data & privacy</strong><p>This first version stores data only in this browser using local storage. It is not shared with other officers or devices. Do not enter passwords, OTPs, recovery codes or other account credentials.</p><button class="danger" id="clearData">Clear dashboard data</button></div>
+  </section>
+  <footer>Fan-made community utility • Not affiliated with or endorsed by Garena or Free Fire.</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
